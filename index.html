@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merquint Shop — เช็คเวลา AFK & คิวงาน</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-2: #0284c7;
+      --success: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(79, 70, 229, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 5%, rgba(2, 132, 199, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      padding-bottom: 36px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header / Brand */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.16);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.22rem;
+      letter-spacing: 0.2px;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--card-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      touch-action: manipulation;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.08s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Order Switcher & Search */
+    .order-switcher-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-container {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-container input {
+      padding-left: 38px;
+      padding-right: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .clear-search-btn.show {
+      display: inline-flex;
+    }
+
+    .search-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .order-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .order-pill {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .order-pill:active {
+      transform: scale(0.95);
+    }
+
+    .order-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-run { background: #10b981; }
+    .dot-pause { background: #f59e0b; }
+
+    /* Layout Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Customer View */
+    .customer-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .customer-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-running {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .status-paused {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .timer-box {
+      text-align: center;
+      padding: 22px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #eef2ff, #f8fafc);
+      border: 1px solid #c7d2fe;
+    }
+
+    .timer-digits {
+      font-size: clamp(2.3rem, 9vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .timer-summary {
+      margin-top: 8px;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pause-reason-box {
+      margin: 12px auto 0;
+      max-width: 96%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .pause-reason-box.show {
+      display: block;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 8px 0 6px;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    /* Queue Cards */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .queue-item, .admin-queue-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .queue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .queue-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .queue-customer-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .queue-desc {
+      margin-top: 7px;
+      color: #475569;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-doing { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+    .tag-waiting { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .tag-done { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+    /* Forms & Buttons */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .btn-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+
+    .btn-warn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .admin-queue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .login-card {
+      max-width: 400px;
+      margin: 22px auto;
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img id="shopLogoImg" class="logo-badge" src="logo.png" alt="Merquint Shop Logo" />
+        <div>
+          <h1>Merquint Shop</h1>
+          <p id="liveIndicator">ระบบเช็คเวลา AFK & คิวงาน Realtime</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabCustomer" onclick="switchTab('customer')">เช็คคิวลูกค้า</button>
+          <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">หลังบ้าน</button>
+        </div>
+        <button class="btn btn-ghost hidden" id="logoutBtn" onclick="logoutAdmin()">ล็อกเอาต์</button>
+      </div>
+    </header>
+
+    <div class="order-switcher-bar hidden" id="orderSwitcherBar">
+      <div class="search-box-wrap">
+        <div class="search-input-container">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="customerSearchInput"
+            placeholder="ค้นหาชื่อลูกค้า หรือ ชื่อตัวละครของตัวเอง..."
+            oninput="handleSearchInput(this.value)"
+          />
+          <button
+            type="button"
+            class="clear-search-btn"
+            id="clearSearchBtn"
+            title="ล้างคำค้นหา"
+            onclick="clearCustomerSearch()"
+          >×</button>
+        </div>
+      </div>
+
+      <div class="search-meta" id="searchResultMeta"></div>
+      <div class="order-pills" id="orderPills"></div>
+      <select id="orderSelectDropdown" onchange="selectOrder(this.value)"></select>
+    </div>
+
+    <section id="customerView">
+      <div id="customerEmptyState" class="empty-state hidden">
+        <div style="font-size: 2.2rem;">🎮</div>
+        <h3 id="customerEmptyTitle">ยังไม่มีคิวงานในขณะนี้</h3>
+        <p id="customerEmptyDesc" style="margin: 0;">Merquint Shop พร้อมรับคิวใหม่แล้วครับ</p>
+      </div>
+
+      <div id="customerContentGrid" class="grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>เวลาออนไลน์ / AFK คงเหลือ</h2>
+            <span id="customerStatusBadge" class="status-badge status-running">กำลังเดินเวลา</span>
+          </div>
+
+          <div class="customer-banner">
+            <div>
+              <div style="font-size: 0.78rem; color: var(--muted);">ลูกค้า / ตัวละคร</div>
+              <div class="customer-name" id="viewCustomerName">-</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.78rem; color: var(--muted);">งานที่กำลังทำ</div>
+              <div style="font-weight: 700; color: var(--primary);" id="viewCurrentTask">-</div>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer-digits" id="countdownDisplay">00:00:00</div>
+            <div class="timer-summary" id="countdownSummary">เหลือประมาณ 0 ชั่วโมง 0 นาที</div>
+
+            <div class="pause-reason-box" id="pauseReasonBox">
+              ⏸️ <strong>หยุดเวลาชั่วคราว:</strong> <span id="pauseReasonText">-</span>
+            </div>
+          </div>
+
+          <p class="hint">
+            * พิมพ์ค้นหาชื่อลูกค้าหรือชื่อตัวละครด้านบน เพื่อหาคิวของตัวเองได้ทันที
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>รายการงานในคิวนี้</h2>
+          </div>
+          <div class="queue-list" id="customerQueueList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminLoginView" class="hidden">
+      <div class="card login-card">
+        <div class="card-header">
+          <h2>🔒 หลังบ้าน Merquint Shop</h2>
+        </div>
+        <p class="hint" style="margin-top: 0; margin-bottom: 14px;">
+          กรอกชื่อผู้ใช้และรหัสผ่านเพื่อจัดการคิวลูกค้า เพิ่มเวลา และหยุดเวลา
+        </p>
+
+        <div class="error-msg" id="loginError">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="loginUser">User</label>
+            <input type="text" id="loginUser" placeholder="Admin" autocomplete="username" autocapitalize="words" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">เข้าสู่ระบบหลังบ้าน</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="adminPanelView" class="hidden">
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="card-header">
+          <h2>จัดการคิวลูกค้า (Merquint Shop)</h2>
+          <button class="btn btn-success" onclick="createNewCustomerOrder()">+ สร้างคิวใหม่</button>
+        </div>
+
+        <div id="adminEmptyOrderNote" class="hidden" style="color: var(--muted); font-size: 0.9rem;">
+          ยังไม่มีคิวลูกค้าในระบบ กดปุ่ม <strong>+ สร้างคิวใหม่</strong> ด้านบนเพื่อเพิ่มคิวแรกได้เลยครับ
+        </div>
+
+        <div id="adminActiveOrderControls">
+          <div class="form-group">
+            <label for="inputCustomerName">ชื่อลูกค้า / ชื่อตัวละคร / รหัสออเดอร์</label>
+            <input type="text" id="inputCustomerName" placeholder="เช่น คุณบี / ตัวละคร Mage_99 / ออเดอร์ #102" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex: 1;" onclick="saveCustomerMeta()">บันทึกชื่อ/สาเหตุ</button>
+            <button class="btn btn-danger" style="flex: 1;" onclick="deleteCurrentCustomerOrder()">ลบคิวลูกค้านี้</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminOrderWorkspace" class="grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>จัดการเวลา & หยุดเวลา</h2>
+          </div>
+
+          <div class="form-group">
+            <label>เพิ่มเวลาด่วน</label>
+            <div class="btn-grid-4">
+              <button class="btn btn-success" onclick="addMinutes(15)">+15 นาที</button>
+              <button class="btn btn-success" onclick="addMinutes(30)">+30 นาที</button>
+              <button class="btn btn-success" onclick="addMinutes(60)">+1 ชม.</button>
+              <button class="btn btn-success" onclick="addMinutes(120)">+2 ชม.</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customAddMinutes">เพิ่มเวลาเอง (นาที)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" id="customAddMinutes" min="1" placeholder="เช่น 45" />
+              <button class="btn btn-primary" style="white-space: nowrap;" onclick="addCustomMinutes()">เพิ่มเวลา</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pauseReasonInput">สาเหตุที่หยุดเวลา (แสดงใต้เวลาหน้าลูกค้า)</label>
+            <input type="text" id="pauseReasonInput" placeholder="เช่น เซิร์ฟปิดปรับปรุง / พักเครื่อง / รอลูกค้า" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-warn" style="flex: 1;" id="togglePauseBtn" onclick="togglePause()">หยุดเวลา</button>
+            <button class="btn btn-ghost" style="flex: 1;" onclick="saveCustomerMeta()">อัปเดตสาเหตุ</button>
+            <button class="btn btn-danger" style="width: 100%;" onclick="clearTimer()">รีเซ็ตเวลาเป็น 0</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>งานในคิว & คำอธิบาย</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="queueCustomerInput">ชื่อลูกค้า / ชื่อตัวละคร</label>
+            <input type="text" id="queueCustomerInput" placeholder="เช่น คุณบี / ตัวละคร Knight_01 (เว้นว่างได้)" />
+          </div>
+
+          <div class="form-group">
+            <label for="queueTitleInput">หัวข้อคิว / งาน</label>
+            <input type="text" id="queueTitleInput" placeholder="เช่น คิวฟาร์มของโซนดันเจี้ยนชั้น 2" />
+          </div>
+
+          <div class="form-group">
+            <label for="queueDescInput">คำอธิบายคิว (ฟาร์มอะไร / ทำอะไรบ้าง)</label>
+            <textarea id="queueDescInput" placeholder="เช่น ฟาร์มแร่เหล็ก + เก็บไอเทมดรอปบอส"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="queueStatusInput">สถานะคิว</label>
+            <select id="queueStatusInput">
+              <option value="doing">กำลังทำ</option>
+              <option value="waiting">รอคิว</option>
+              <option value="done">เสร็จสิ้น</option>
+            </select>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button class="btn btn-primary" style="flex: 1;" id="saveQueueBtn" onclick="submitQueueForm()">+ เพิ่มเข้าคิว</button>
+            <button class="btn btn-ghost hidden" id="cancelEditBtn" onclick="cancelEditQueue()">ยกเลิก</button>
+          </div>
+
+          <div id="adminQueueList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Merquint Shop — Fast Realtime AFK Queue System</footer>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBEzNN9EnK-airli8h_wjZbKLDI5hQph5A",
+      authDomain: "merquintshop.firebaseapp.com",
+      databaseURL: "https://merquintshop-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "merquintshop",
+      storageBucket: "merquintshop.firebasestorage.app",
+      messagingSenderId: "34865557342",
+      appId: "1:34865557342:web:3647c2135535fcfa58a9cf",
+      measurementId: "G-HNLHC43JKH"
+    };
+    const DB_PATH = "merquint_afk_queues_v1";
+
+    const STORAGE_KEY = "merquint_shop_queue_v3";
+    const AUTH_KEY = "merquint_admin_authed_v3";
+    const ADMIN_USER = "Admin";
+    const ADMIN_PASS = "merquintshop";
+
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("merquint_queue_sync") : null;
+
+    let currentTab = "customer";
+    let isAdminAuthenticated = sessionStorage.getItem(AUTH_KEY) === "true";
+    let editingQueueId = null;
+    let searchQuery = "";
+    let dbRef = null;
+    let useFirebase = false;
+    let isInitializedFromCloud = false;
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function isFirebaseConfigured() {
+      return Boolean(
+        FIREBASE_CONFIG &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith("YOUR_") &&
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes("YOUR_PROJECT_ID")
+      );
+    }
+
+    function createOrderTemplate(id, customerName, mins, pauseReason, queues) {
+      return {
+        id,
+        customerName,
+        targetEndTime: Date.now() + mins * 60 * 1000,
+        isPaused: false,
+        pausedRemainingMs: 0,
+        pauseReason: pauseReason || "",
+        queues: (queues || []).map((q) => ({
+          ...q,
+          customerName: q.customerName || customerName
+        }))
+      };
+    }
+
+    const defaultState = {
+      activeOrderId: "order-1",
+      orders: [
+        createOrderTemplate(
+          "order-1",
+          "ลูกค้า #01 (Afk_Player)",
+          120,
+          "",
+          [
+            {
+              id: "q-101",
+              customerName: "ลูกค้า #01 (Afk_Player)",
+              title: "ออน AFK รับของกิจกรรม",
+              description: "ยืนจุดปลอดภัยในเมือง รับของกิจกรรมต่อเนื่อง",
+              status: "doing"
+            }
+          ]
+        )
+      ]
+    };
+
+    function toArray(val) {
+      if (Array.isArray(val)) return val;
+      if (val && typeof val === "object") return Object.values(val);
+      return [];
+    }
+
+    function normalizeState(rawObj) {
+      if (!rawObj || typeof rawObj !== "object") {
+        return cloneData(defaultState);
+      }
+
+      const rawOrders = toArray(rawObj.orders);
+      const cleanOrders = rawOrders.map((o, idx) => {
+        const orderCustomer = o.customerName || "ลูกค้า";
+        const rawQueues = toArray(o.queues);
+        return {
+          id: o.id || "order-" + (idx + 1),
+          customerName: orderCustomer,
+          targetEndTime: Number(o.targetEndTime) || Date.now(),
+          isPaused: Boolean(o.isPaused),
+          pausedRemainingMs: Number(o.pausedRemainingMs) || 0,
+          pauseReason: o.pauseReason || "",
+          queues: rawQueues.map((q, qIdx) => ({
+            id: q.id || "q-" + (idx + 1) + "-" + (qIdx + 1),
+            customerName: q.customerName || orderCustomer,
+            title: q.title || "",
+            description: q.description || "",
+            status: q.status || "waiting"
+          }))
+        };
+      });
+
+      const activeExists = cleanOrders.some((o) => o.id === rawObj.activeOrderId);
+      return {
+        activeOrderId: activeExists ? rawObj.activeOrderId : (cleanOrders[0] ? cleanOrders[0].id : null),
+        orders: cleanOrders
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneData(defaultState);
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return cloneData(defaultState);
+      }
+    }
+
+    let state = loadLocalState();
+
+    function getFilteredOrders() {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return state.orders;
+      return state.orders.filter((o) => {
+        const nameMatch = (o.customerName || "").toLowerCase().includes(q);
+        const taskMatch = (o.queues || []).some(
+          (item) =>
+            (item.customerName || "").toLowerCase().includes(q) ||
+            (item.title || "").toLowerCase().includes(q) ||
+            (item.description || "").toLowerCase().includes(q)
+        );
+        return nameMatch || taskMatch;
+      });
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val || "";
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("show", searchQuery.trim().length > 0);
+      }
+
+      const filtered = getFilteredOrders();
+      if (filtered.length > 0 && !filtered.some((o) => o.id === state.activeOrderId)) {
+        state.activeOrderId = filtered[0].id;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+      renderAll();
+    }
+
+    function clearCustomerSearch() {
+      searchQuery = "";
+      const input = document.getElementById("customerSearchInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) clearBtn.classList.remove("show");
+      renderAll();
+    }
+
+    function setSyncStatus(text) {
+      const el = document.getElementById("liveIndicator");
+      if (el) el.textContent = text;
+    }
+
+    function buildFirebasePayload() {
+      return {
+        activeOrderId: state.activeOrderId || null,
+        orders: (state.orders || []).map((o) => ({
+          id: o.id,
+          customerName: o.customerName || "ลูกค้า",
+          targetEndTime: Number(o.targetEndTime) || Date.now(),
+          isPaused: Boolean(o.isPaused),
+          pausedRemainingMs: Number(o.pausedRemainingMs) || 0,
+          pauseReason: o.pauseReason || "",
+          queues: Array.isArray(o.queues) ? o.queues : []
+        })),
+        isEmpty: (!state.orders || state.orders.length === 0)
+      };
+    }
+
+    function saveState(broadcast = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      if (useFirebase && dbRef) {
+        const payload = buildFirebasePayload();
+        dbRef.set(payload).then(
+          () => setSyncStatus("Firebase Realtime • อัปเดต " + new Date().toLocaleTimeString("th-TH")),
+          (err) => {
+            console.error("Firebase write error:", err);
+            setSyncStatus("Firebase ผิดพลาด: " + err.message);
+          }
+        );
+      } else if (broadcast && channel) {
+        channel.postMessage({ type: "STATE_UPDATED", state });
+        setSyncStatus("อัปเดตล่าสุด " + new Date().toLocaleTimeString("th-TH"));
+      }
+      renderAll();
+    }
+
+    function initRealtime() {
+      if (isFirebaseConfigured() && typeof firebase !== "undefined") {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          dbRef = firebase.database().ref(DB_PATH);
+          useFirebase = true;
+          setSyncStatus("เชื่อมต่อ Firebase Realtime แล้ว");
+          dbRef.on(
+            "value",
+            (snapshot) => {
+              const val = snapshot.val();
+              if (val) {
+                isInitializedFromCloud = true;
+                state = normalizeState(val);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+              } else if (!isInitializedFromCloud) {
+                isInitializedFromCloud = true;
+                dbRef.set(buildFirebasePayload());
+              } else {
+                state = { activeOrderId: null, orders: [] };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+              }
+            },
+            (err) => {
+              setSyncStatus("Firebase เชื่อมต่อไม่ได้: " + err.message);
+            }
+          );
+          return;
+        } catch (err) {
+          useFirebase = false;
+          setSyncStatus("ผิดพลาดในการเริ่ม Firebase: " + err.message);
+        }
+      }
+
+      setSyncStatus("Merquint Shop • โหมด Realtime ในเครื่อง");
+
+      if (channel) {
+        channel.onmessage = (event) => {
+          if (event.data && event.data.type === "STATE_UPDATED") {
+            state = normalizeState(event.data.state);
+            renderAll();
+          }
+        };
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY && e.newValue) {
+          state = normalizeState(JSON.parse(e.newValue));
+          renderAll();
+        }
+      });
+    }
+
+    function getActiveOrder() {
+      if (!state.orders.length) return null;
+      const filtered = getFilteredOrders();
+      if (searchQuery.trim()) {
+        if (!filtered.length) return null;
+        return filtered.find((o) => o.id === state.activeOrderId) || filtered[0];
+      }
+      return state.orders.find((o) => o.id === state.activeOrderId) || state.orders[0];
+    }
+
+    function getRemainingMs(order) {
+      if (!order) return 0;
+      if (order.isPaused) return Math.max(0, order.pausedRemainingMs || 0);
+      return Math.max(0, (order.targetEndTime || Date.now()) - Date.now());
+    }
+
+    function formatHMS(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
+    }
+
+    function renderTimerOnly() {
+      const order = getActiveOrder();
+      if (!order) return;
+
+      const rem = getRemainingMs(order);
+      document.getElementById("countdownDisplay").textContent = formatHMS(rem);
+
+      const totalMins = Math.ceil(rem / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      document.getElementById("countdownSummary").textContent =
+        rem > 0 ? `เหลือประมาณ ${hrs} ชั่วโมง ${mins} นาที` : "หมดเวลาแล้ว";
+
+      const badge = document.getElementById("customerStatusBadge");
+      const pauseBox = document.getElementById("pauseReasonBox");
+      const pauseText = document.getElementById("pauseReasonText");
+      const toggleBtn = document.getElementById("togglePauseBtn");
+
+      if (order.isPaused) {
+        badge.textContent = "หยุดเวลาชั่วคราว";
+        badge.className = "status-badge status-paused";
+        pauseBox.classList.add("show");
+        pauseText.textContent = (order.pauseReason && order.pauseReason.trim()) || "ไม่ได้ระบุสาเหตุ";
+        if (toggleBtn) toggleBtn.textContent = "เดินเวลาต่อ";
+      } else {
+        badge.textContent = "กำลังเดินเวลา";
+        badge.className = "status-badge status-running";
+        pauseBox.classList.remove("show");
+        if (toggleBtn) toggleBtn.textContent = "หยุดเวลา";
+      }
+    }
+
+    function renderOrderSwitcher() {
+      const bar = document.getElementById("orderSwitcherBar");
+      const pillsEl = document.getElementById("orderPills");
+      const selectEl = document.getElementById("orderSelectDropdown");
+      const metaEl = document.getElementById("searchResultMeta");
+
+      if (!state.orders.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+
+      const filtered = getFilteredOrders();
+      const q = searchQuery.trim();
+
+      if (q) {
+        metaEl.textContent = `พบ ${filtered.length} คิว จากทั้งหมด ${state.orders.length} คิว สำหรับ "${q}"`;
+      } else {
+        metaEl.textContent = `คิวทั้งหมด ${state.orders.length} รายการ`;
+      }
+
+      if (!filtered.length) {
+        pillsEl.innerHTML = "";
+        selectEl.innerHTML = `<option value="">ไม่พบชื่อตัวละคร/ลูกค้าที่ค้นหา</option>`;
+        return;
+      }
+
+      const currentSelected = filtered.some((o) => o.id === state.activeOrderId)
+        ? state.activeOrderId
+        : filtered[0].id;
+
+      pillsEl.innerHTML = filtered
+        .map((o) => {
+          const activeClass = o.id === currentSelected ? "active" : "";
+          const dotClass = o.isPaused ? "dot-pause" : "dot-run";
+          return `
+            <button class="order-pill ${activeClass}" onclick="selectOrder('${o.id}')">
+              <span class="dot ${dotClass}"></span>
+              <span>${escapeHtml(o.customerName)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      selectEl.innerHTML = filtered
+        .map(
+          (o) =>
+            `<option value="${o.id}" ${o.id === currentSelected ? "selected" : ""}>
+              ${escapeHtml(o.customerName)} (${o.isPaused ? "หยุดเวลา" : "เดินเวลา"})
+            </option>`
+        )
+        .join("");
+    }
+
+    function selectOrder(orderId) {
+      if (!state.orders.some((o) => o.id === orderId)) return;
+      state.activeOrderId = orderId;
+      cancelEditQueue();
+      saveState(true);
+    }
+
+    function statusLabel(status) {
+      if (status === "doing") return { text: "กำลังทำ", cls: "tag-doing" };
+      if (status === "done") return { text: "เสร็จสิ้น", cls: "tag-done" };
+      return { text: "รอคิว", cls: "tag-waiting" };
+    }
+
+    function renderQueues() {
+      const order = getActiveOrder();
+      const custEmpty = document.getElementById("customerEmptyState");
+      const custGrid = document.getElementById("customerContentGrid");
+      const emptyTitle = document.getElementById("customerEmptyTitle");
+      const emptyDesc = document.getElementById("customerEmptyDesc");
+      const adminEmpty = document.getElementById("adminEmptyOrderNote");
+      const adminControls = document.getElementById("adminActiveOrderControls");
+      const adminWorkspace = document.getElementById("adminOrderWorkspace");
+
+      if (!order) {
+        custEmpty.classList.remove("hidden");
+        custGrid.classList.add("hidden");
+        if (searchQuery.trim() && state.orders.length > 0) {
+          emptyTitle.textContent = `ไม่พบชื่อ "${searchQuery.trim()}"`;
+          emptyDesc.textContent = "ลองพิมพ์ชื่อตัวละครหรือชื่อลูกค้าใหม่อีกครั้งครับ";
+        } else {
+          emptyTitle.textContent = "ยังไม่มีคิวงานในขณะนี้";
+          emptyDesc.textContent = "Merquint Shop พร้อมรับคิวใหม่แล้วครับ";
+        }
+        adminEmpty.classList.remove("hidden");
+        adminControls.classList.add("hidden");
+        adminWorkspace.classList.add("hidden");
+        return;
+      }
+
+      custEmpty.classList.add("hidden");
+      custGrid.classList.remove("hidden");
+      adminEmpty.classList.add("hidden");
+      adminControls.classList.remove("hidden");
+      adminWorkspace.classList.remove("hidden");
+
+      const custList = document.getElementById("customerQueueList");
+      const adminList = document.getElementById("adminQueueList");
+      const activeQueue = (order.queues || []).find((q) => q.status === "doing");
+      document.getElementById("viewCurrentTask").textContent = activeQueue
+        ? activeQueue.title
+        : "ไม่มีคิวที่กำลังทำ";
+
+      if (!order.queues || !order.queues.length) {
+        custList.innerHTML = `<div class="queue-item"><div class="queue-desc">ยังไม่มีงานในคิวของลูกค้ารายนี้</div></div>`;
+        adminList.innerHTML = `<div class="hint">ยังไม่มีงานในคิว เพิ่มรายการแรกด้านบนได้เลย</div>`;
+        return;
+      }
+
+      custList.innerHTML = order.queues
+        .map((q, idx) => {
+          const st = statusLabel(q.status);
+          const qCustomer = q.customerName || order.customerName || "ลูกค้า";
+          return `
+            <div class="queue-item">
+              <div class="queue-top">
+                <span class="queue-title">#${idx + 1} ${escapeHtml(q.title)}</span>
+                <span class="tag ${st.cls}">${st.text}</span>
+              </div>
+              <span class="queue-customer-tag">👤 ${escapeHtml(qCustomer)}</span>
+              <div class="queue-desc">${escapeHtml(q.description || "-")}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (adminList) {
+        adminList.innerHTML = order.queues
+          .map((q, idx) => {
+            const st = statusLabel(q.status);
+            const qCustomer = q.customerName || order.customerName || "ลูกค้า";
+            return `
+              <div class="admin-queue-item">
+                <div class="queue-top">
+                  <span class="queue-title">#${idx + 1} ${escapeHtml(q.title)}</span>
+                  <span class="tag ${st.cls}">${st.text}</span>
+                </div>
+                <span class="queue-customer-tag">👤 ${escapeHtml(qCustomer)}</span>
+                <div class="queue-desc">${escapeHtml(q.description || "-")}</div>
+                <div class="admin-queue-actions">
+                  <button class="btn btn-ghost" onclick="startEditQueue('${q.id}')">แก้ไข</button>
+                  <button class="btn btn-ghost" onclick="moveQueue('${q.id}', -1)">ขึ้น</button>
+                  <button class="btn btn-ghost" onclick="moveQueue('${q.id}', 1)">ลง</button>
+                  <button class="btn btn-danger" onclick="deleteQueue('${q.id}')">ลบ</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function syncAdminInputs() {
+      const order = getActiveOrder();
+      if (!order) return;
+
+      document.getElementById("viewCustomerName").textContent = order.customerName || "ลูกค้า";
+
+      const nameInput = document.getElementById("inputCustomerName");
+      const reasonInput = document.getElementById("pauseReasonInput");
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = order.customerName || "";
+      }
+      if (reasonInput && document.activeElement !== reasonInput) {
+        reasonInput.value = order.pauseReason || "";
+      }
+    }
+
+    function updateViewsVisibility() {
+      const custView = document.getElementById("customerView");
+      const loginView = document.getElementById("adminLoginView");
+      const panelView = document.getElementById("adminPanelView");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      document.getElementById("tabCustomer").classList.toggle("active", currentTab === "customer");
+      document.getElementById("tabAdmin").classList.toggle("active", currentTab === "admin");
+
+      if (currentTab === "customer") {
+        custView.classList.remove("hidden");
+        loginView.classList.add("hidden");
+        panelView.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      } else {
+        custView.classList.add("hidden");
+        if (isAdminAuthenticated) {
+          loginView.classList.add("hidden");
+          panelView.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+        } else {
+          loginView.classList.remove("hidden");
+          panelView.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderAll() {
+      updateViewsVisibility();
+      renderOrderSwitcher();
+      syncAdminInputs();
+      renderTimerOnly();
+      renderQueues();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderAll();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      const errEl = document.getElementById("loginError");
+
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem(AUTH_KEY, "true");
+        errEl.classList.remove("show");
+        document.getElementById("loginPass").value = "";
+        renderAll();
+      } else {
+        errEl.classList.add("show");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem(AUTH_KEY);
+      currentTab = "customer";
+      renderAll();
+    }
+
+    function createNewCustomerOrder() {
+      const nextNum = state.orders.length + 1;
+      const newOrder = createOrderTemplate(
+        "order-" + Date.now(),
+        `ลูกค้า #0${nextNum}`,
+        60,
+        "",
+        [
+          {
+            id: "q-" + Date.now(),
+            customerName: `ลูกค้า #0${nextNum}`,
+            title: "คิวใหม่รอเริ่มงาน",
+            description: "ระบุรายละเอียดงานหรือจุดฟาร์มของลูกค้า",
+            status: "waiting"
+          }
+        ]
+      );
+      state.orders.push(newOrder);
+      state.activeOrderId = newOrder.id;
+      cancelEditQueue();
+      saveState(true);
+    }
+
+    function deleteCurrentCustomerOrder() {
+      const order = getActiveOrder();
+      if (!order) return;
+
+      const remaining = state.orders.filter((o) => o.id !== order.id);
+      state.orders = remaining;
+      state.activeOrderId = remaining.length > 0 ? remaining[0].id : null;
+      cancelEditQueue();
+      saveState(true);
+    }
+
+    function addMinutes(mins) {
+      const order = getActiveOrder();
+      if (!order) return;
+      const addMs = mins * 60 * 1000;
+      if (order.isPaused) {
+        order.pausedRemainingMs = (order.pausedRemainingMs || 0) + addMs;
+      } else {
+        const base = Math.max(Date.now(), order.targetEndTime || Date.now());
+        order.targetEndTime = base + addMs;
+      }
+      saveState(true);
+    }
+
+    function addCustomMinutes() {
+      const input = document.getElementById("customAddMinutes");
+      const mins = Number(input.value);
+      if (!mins || mins <= 0) return;
+      addMinutes(mins);
+      input.value = "";
+    }
+
+    function togglePause() {
+      const order = getActiveOrder();
+      if (!order) return;
+      order.pauseReason = document.getElementById("pauseReasonInput").value.trim();
+
+      if (!order.isPaused) {
+        order.pausedRemainingMs = getRemainingMs(order);
+        order.isPaused = true;
+      } else {
+        order.targetEndTime = Date.now() + (order.pausedRemainingMs || 0);
+        order.pausedRemainingMs = 0;
+        order.isPaused = false;
+      }
+      saveState(true);
+    }
+
+    function saveCustomerMeta() {
+      const order = getActiveOrder();
+      if (!order) return;
+      order.customerName = document.getElementById("inputCustomerName").value.trim() || "ลูกค้า";
+      order.pauseReason = document.getElementById("pauseReasonInput").value.trim();
+      saveState(true);
+    }
+
+    function clearTimer() {
+      const order = getActiveOrder();
+      if (!order) return;
+      order.isPaused = false;
+      order.pausedRemainingMs = 0;
+      order.targetEndTime = Date.now();
+      saveState(true);
+    }
+
+    function submitQueueForm() {
+      const order = getActiveOrder();
+      if (!order) return;
+
+      const qCustomerInput = document.getElementById("queueCustomerInput");
+      const customerName = qCustomerInput.value.trim() || order.customerName || "ลูกค้า";
+      const title = document.getElementById("queueTitleInput").value.trim();
+      const description = document.getElementById("queueDescInput").value.trim();
+      const status = document.getElementById("queueStatusInput").value;
+      if (!title) return;
+
+      if (!Array.isArray(order.queues)) order.queues = [];
+
+      if (editingQueueId) {
+        order.queues = order.queues.map((q) =>
+          q.id === editingQueueId ? { ...q, customerName, title, description, status } : q
+        );
+        editingQueueId = null;
+        document.getElementById("saveQueueBtn").textContent = "+ เพิ่มเข้าคิว";
+        document.getElementById("cancelEditBtn").classList.add("hidden");
+      } else {
+        order.queues.push({
+          id: "q-" + Date.now(),
+          customerName,
+          title,
+          description,
+          status
+        });
+      }
+
+      qCustomerInput.value = "";
+      document.getElementById("queueTitleInput").value = "";
+      document.getElementById("queueDescInput").value = "";
+      document.getElementById("queueStatusInput").value = "waiting";
+      saveState(true);
+    }
+
+    function startEditQueue(id) {
+      const order = getActiveOrder();
+      if (!order) return;
+      const q = (order.queues || []).find((item) => item.id === id);
+      if (!q) return;
+      editingQueueId = id;
+      document.getElementById("queueCustomerInput").value = q.customerName || order.customerName || "";
+      document.getElementById("queueTitleInput").value = q.title;
+      document.getElementById("queueDescInput").value = q.description;
+      document.getElementById("queueStatusInput").value = q.status;
+      document.getElementById("saveQueueBtn").textContent = "บันทึกแก้ไข";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+    }
+
+    function cancelEditQueue() {
+      editingQueueId = null;
+      document.getElementById("queueCustomerInput").value = "";
+      document.getElementById("queueTitleInput").value = "";
+      document.getElementById("queueDescInput").value = "";
+      document.getElementById("queueStatusInput").value = "waiting";
+      document.getElementById("saveQueueBtn").textContent = "+ เพิ่มเข้าคิว";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+    }
+
+    function moveQueue(id, dir) {
+      const order = getActiveOrder();
+      if (!order || !Array.isArray(order.queues)) return;
+      const idx = order.queues.findIndex((q) => q.id === id);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= order.queues.length) return;
+      const copy = [...order.queues];
+      const [item] = copy.splice(idx, 1);
+      copy.splice(target, 0, item);
+      order.queues = copy;
+      saveState(true);
+    }
+
+    function deleteQueue(id) {
+      const order = getActiveOrder();
+      if (!order || !Array.isArray(order.queues)) return;
+      order.queues = order.queues.filter((q) => q.id !== id);
+      if (editingQueueId === id) cancelEditQueue();
+      saveState(true);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    setInterval(renderTimerOnly, 250);
+    initRealtime();
+    renderAll();
+  </script>
+</body>
+</html>
